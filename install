@@ -193,10 +193,6 @@ main() {
   setup_configs
 
   if $WORK; then
-    # shellcheck disable=SC2016
-    grep -qxF 'export PATH="$HOME/bin-work:$PATH"' conf/zshrc || echo 'export PATH="$HOME/bin-work:$PATH"' >> conf/zshrc
-    grep -qxF 'source ~/.zshrc-work' conf/zshrc || echo 'source ~/.zshrc-work' >> conf/zshrc
-
     setup_configs_work
   fi
   # Only reload zshrc in interactive sessions (skipped in Docker/CI)

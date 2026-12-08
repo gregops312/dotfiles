@@ -2,9 +2,6 @@ export SHOW_AWS_PROMPT=false
 export ZSH=~/.oh-my-zsh
 export GOPATH=~/code/gocode
 export PATH=$PATH:~/bin:~/.local/bin:~/code/gocode/bin
-# autoload -U colors && colors
-# autoload -U promptinit
-# promptinit
 
 ##
 ## Alias finder
@@ -18,29 +15,6 @@ zstyle ':omz:plugins:alias-finder' cheaper yes # disabled by default
 ## AWS
 ##
 export AWS_PAGER=""
-
-###
-### TODO
-###
-# ## turn on expanded tabcomplete
-# autoload -U compinit
-# compinit
-
-# ## and support some bash completion scripts too
-# autoload -U bashcompinit
-# bashcompinit
-
-# ## allows $fg[white], $bg[red], $terminfo[bold]
-# autoload colors zsh/terminfo
-# colors
-###
-### TODO
-###
-
-##
-## General
-##
-alias cl='clear'
 
 ##
 ## Open Tofu
@@ -70,11 +44,13 @@ function bgnotify_formatted {
   bgnotify "$title -- after $3 s" "$2";
 }
 
-plugins=(alias-finder ansible autojump aws battery bgnotify brew bundler colored-man-pages colorize direnv docker docker-compose encode64 extract fzf git git-auto-fetch git-prompt gitignore golang kubectl macos node npm opentofu podman pre-commit python starship sudo tmux ubuntu vagrant web-search)
+plugins=(alias-finder ansible argocd autojump aws battery bgnotify brew colored-man-pages colorize direnv docker docker-compose encode64 extract fzf git git-commit git-prompt gitignore golang helm jira kubectl macos opencode opentofu podman pre-commit ssh starship sudo themes tmux ubuntu vagrant web-search zsh-interactive-cd zsh-navigation-tools zsh-syntax-highlighting)
 fpath=(~/.zsh-functions $fpath)
 autoload -Uz ~/.zsh-functions/*(N.:t)
-
 source "$ZSH/oh-my-zsh.sh"
+
+autoload -Uz bashcompinit
+bashcompinit
 
 if [[ $(uname) == "Darwin" ]]; then
   export PATH="/usr/local/opt/coreutils/libexec/gnubin:$PATH"
@@ -84,3 +60,9 @@ fi
 
 eval "$(direnv hook zsh)"
 eval "$(starship init zsh)"
+
+##
+## Work
+##
+[ -d "$HOME/bin-work" ] && export PATH="$HOME/bin-work:$PATH"
+[ -f "$HOME/.zshrc-work" ] && source "$HOME/.zshrc-work"
